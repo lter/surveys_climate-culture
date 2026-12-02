@@ -8,10 +8,9 @@ library(tidyverse)
 library(FactoMineR)
 library(factoextra)
 library(missMDA)
-library(readxl)
 
 # Read in site characteristics survey dataset
-d <- read_excel("site-characteristics-table.xlsx") 
+d <- read_csv("LTER Site characteristics-2026-11-10.csv") 
 
 # Rename columns using number order for ease of use in analysis
 d <- d %>%
@@ -41,6 +40,37 @@ d <- d %>%
          institutions = 44,
          exec.size = 50,
          exec.inst = 52)
+
+# Convert site names from longform to abbreviations
+d <- d %>%
+  mutate(site = recode_values(
+    site,
+    "Minneapolis-St. Paul LTER"~"MSP", 
+    "Georgia Coastal Ecosystems LTER"~"GCE", 
+    "Florida Coastal Everglades LTER"~"FCE",
+    "Niwot Ridge LTER"~"NWT", 
+    "Jornada Basin LTER"~"JRN", 
+    "Central Arizona - Phoenix LTER"~"CAP", 
+    "Kellogg Biological Station LTER"~"KBS",
+    "Arctic LTER"~"ARC",
+    "Konza Prairie LTER"~"KNZ",
+    "Beaufort Lagoon Ecosystem LTER"~"BLE",
+    "Hubbard Brook LTER"~"HBR",
+    "Plum Island Ecosystems LTER"~"PIE",
+    "Bonanza Creek LTER"~"BNZ",
+    "North Temperate Lakes LTER"~"NTL",
+    "Northeast U.S. Shelf LTER"~"NES",
+    "Northern Gulf of Alaska LTER"~"NGA",
+    "Luquillo LTER"~"LUQ",
+    "Moorea Coral Reef LTER"~"MCR",
+    "Palmer Antarctica LTER"~"PAL",
+    "Andrews Forest LTER"~"AND",
+    "Cedar Creek LTER"~"CDR",
+    "Sevilleta LTER"~"SEV",
+    "Virginia Coast Reserve LTER"~"VCR",
+    "California Current Ecosystem LTER"~"CCE",
+    "McMurdo Dry Valleys LTER"~"MCM",
+    default = NA))
 
 # Convert emergency response time responses to numeric scale
 d <- d %>%
